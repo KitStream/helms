@@ -4,6 +4,8 @@ All notable changes to the Keycloak Helm chart will be documented in this file.
 
 ## Unreleased
 
+## [26.8.2] — 2026-12-10
+
 ### Security
 
 - Bump Keycloak appVersion from 26.8.1 to 26.8.2 (#158)
