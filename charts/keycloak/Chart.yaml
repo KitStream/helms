@@ -2,7 +2,7 @@ apiVersion: v2
 name: keycloak
 description: A Helm chart for deploying Keycloak IAM using the upstream quay.io/keycloak/keycloak image on Kubernetes
 type: application
-version: 26.8.1
+version: 26.8.2
 appVersion: "26.8.2"
 keywords:
   - keycloak
@@ -31,6 +31,4 @@ annotations:
       url: https://github.com/KitStream/helms
   artifacthub.io/changes: |
     - kind: security
-      description: Bump Keycloak from 26.7.4 to 26.8.1 — ~20 upstream CVE fixes including CVE-2026-94000 (manage-users to realm-admin escalation), CVE-2026-94218 (2FA bypass), CVE-2026-96446 (PAR single-use bypass), and CVE-2026-97846 (token-exchange mTLS binding bypass)
-    - kind: changed
-      description: Keycloak 26.8 persists login failures in the database; the first start against an existing database runs a schema migration and background index creation
+      description: Bump Keycloak from 26.8.1 to 26.8.2 — ~33 upstream CVE fixes including unauthenticated SAML denial-of-service (CVE-2026-107123, CVE-2026-107602, CVE-2026-110931, CVE-2026-82965), theme gzip cache disk exhaustion (CVE-2026-110932), login page stored XSS (CVE-2026-107889), and a SAML redirect-binding signature bypass allowing broker login as any user (CVE-2026-117691)
