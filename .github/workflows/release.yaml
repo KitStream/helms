@@ -11,6 +11,13 @@ permissions:
   contents: write
   packages: write
 
+# Serialize releases: the "tag already exists" guard reads tags at checkout,
+# so overlapping runs (e.g. two release PRs merged seconds apart) would both
+# release the same chart and the second would fail pushing a duplicate tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release Charts
