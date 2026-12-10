@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## [0.8.1] — 2026-12-10
+
 ### Changed
 
 - **netbird**: Bump appVersion from 0.82.0 to 0.85.0, covering upstream

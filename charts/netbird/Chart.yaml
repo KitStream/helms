@@ -2,7 +2,7 @@ apiVersion: v2
 name: netbird
 description: A Helm chart for deploying NetBird VPN management, signal, dashboard, and relay services on Kubernetes
 type: application
-version: 0.8.0
+version: 0.8.1
 appVersion: "0.85.0"
 keywords:
   - netbird
@@ -30,9 +30,11 @@ annotations:
     - name: Initium
       url: https://github.com/KitStream/initium
   artifacthub.io/changes: |
-    - kind: removed
-      description: "BREAKING: MySQL support (database.type mysql). NetBird 0.82.0 removed its MySQL store and the server refuses to start with it, so the chart now fails at template time with the migration path. Migrate to PostgreSQL on chart 0.7.x (netbird-mysql-migrate from v0.81.5) before upgrading; see the CHANGELOG."
     - kind: changed
-      description: Bump NetBird from 0.81.3 to 0.82.0
+      description: "Bump NetBird from 0.82.0 to 0.85.0 (optional post-quantum key exchange, optional signed Signal/Relay peer tokens, opt-in MCP endpoint). 0.83.0/0.84.0 run one-way database migrations on first start: back up before upgrading and do not roll back to chart 0.8.0 without restoring."
     - kind: changed
-      description: Bump dashboard image from v2.95.0 to v2.96.0
+      description: Bump dashboard image from v2.96.0 to v2.101.0 to pair with server 0.85.0
+    - kind: security
+      description: Upstream NetBird fixes — Signal rejects malformed peer keys, expired-login peers are no longer distributed, netbird-ssh DROP rules no longer authorize SSH, group references restricted to the owning account
+    - kind: security
+      description: Dashboard ships nginx 1.30.7, fixing HTTP/2 advisories CVE-2026-123007 and CVE-2026-123633
