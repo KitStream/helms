@@ -4,6 +4,22 @@ All notable changes to the Keycloak Helm chart will be documented in this file.
 
 ## Unreleased
 
+### Security
+
+- Bump Keycloak appVersion from 26.8.1 to 26.8.2 (#158)
+  - 26.8.2 fixes ~33 CVEs, notably several unauthenticated denial-of-service
+    issues in the SAML endpoints (CVE-2026-107123, CVE-2026-107602,
+    CVE-2026-110931, CVE-2026-82965), unauthenticated disk exhaustion via
+    the theme gzip cache (CVE-2026-110932), stored XSS on the login page
+    (CVE-2026-107889), a SAML redirect-binding signature bypass allowing
+    broker login as any user (CVE-2026-117691), and multiple account- and
+    realm-takeover paths (CVE-2026-112208, CVE-2026-97847,
+    CVE-2026-103112, CVE-2026-97175)
+  - Patch release with a Quarkus upgrade to 3.40.1.1; none of the `KC_*`
+    options this chart sets, its ports, health endpoints, or the container
+    entrypoint changed. See the
+    [26.8.2 release notes](https://github.com/keycloak/keycloak/releases/tag/26.8.2)
+
 ## [26.8.1] — 2026-10-20
 
 ### Security

@@ -874,7 +874,7 @@ terminated at the referenced Gateway's listeners, not in these values.
 | ---------------------------- | ------ | ----------------------- | ---------------------------- |
 | `dashboard.replicaCount`     | int    | `1`                     | Number of dashboard replicas |
 | `dashboard.image.repository` | string | `"netbirdio/dashboard"` | Dashboard image              |
-| `dashboard.image.tag`        | string | `"v2.96.0"`             | Dashboard image tag          |
+| `dashboard.image.tag`        | string | `"v2.101.0"`            | Dashboard image tag          |
 | `dashboard.image.pullPolicy` | string | `"IfNotPresent"`        | Image pull policy            |
 | `dashboard.imagePullSecrets` | list   | `[]`                    | Component-level pull secrets |
 

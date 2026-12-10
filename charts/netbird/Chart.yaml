@@ -3,7 +3,7 @@ name: netbird
 description: A Helm chart for deploying NetBird VPN management, signal, dashboard, and relay services on Kubernetes
 type: application
 version: 0.8.0
-appVersion: "0.82.0"
+appVersion: "0.85.0"
 keywords:
   - netbird
   - vpn
