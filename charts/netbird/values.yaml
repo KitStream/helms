@@ -665,7 +665,7 @@ dashboard:
 
   image:
     repository: netbirdio/dashboard
-    tag: "v2.96.0"
+    tag: "v2.101.0"
     pullPolicy: IfNotPresent
 
   imagePullSecrets: []

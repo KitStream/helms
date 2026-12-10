@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Changed
+
+- **netbird**: Bump appVersion from 0.82.0 to 0.85.0, covering upstream
+  0.82.1–0.85.0. Notable additions: optional post-quantum (ML-KEM) key
+  exchange, enabled per account from the dashboard (0.85.0); optional
+  signed peer tokens for Signal and Relay via `server.peerAuth` (0.84.0,
+  off by default); an opt-in MCP endpoint for AI agents (0.83.0, off by
+  default). Refused private-service requests now return 404/403/401
+  instead of a generic error (0.84.0). The combined-server config
+  contract only gained the optional `server.peerAuth` block; no keys
+  the chart renders, ports, flags, or the container entrypoint changed
+  (#159, #160, #161, #162, #163, #164, #165).
+
+  **Upgrade note:** 0.83.0 moves peer connection state into new tables
+  and 0.84.0 adds a column, both migrated automatically on first start.
+  The migrations are one-way — back up the database before upgrading,
+  and do not roll back to chart 0.8.x (NetBird 0.82.x) afterwards
+  without restoring that backup. Expect a slower first start on large
+  PostgreSQL databases.
+- **netbird**: Bump dashboard image from v2.96.0 to v2.101.0, the
+  dashboard release paired with server 0.85.0 (post-quantum account
+  setting, MCP tab, VNC viewer). Env contract unchanged.
+
+### Security
+
+- **netbird**: Upstream 0.83.0–0.85.0 security fixes: Signal rejects
+  malformed peer keys (0.85.0); peers with an expired login are no
+  longer distributed to other peers (0.84.0); a DROP rule on the
+  netbird-ssh protocol no longer authorizes SSH (0.84.0); group
+  references are restricted to the owning account (0.83.0).
+- **netbird**: Dashboard v2.98.0+ ships nginx 1.30.7, fixing the HTTP/2
+  advisories CVE-2026-123007 and CVE-2026-123633.
+
 ## [0.8.0] — 2026-10-31
 
 ### Removed
